@@ -7,6 +7,16 @@ uniform float resolution_y;
 uniform float corner_radius;
 uniform float max_z;
 uniform float displacement_scale;
+// Apple's Liquid Glass gets thicker as it grows: a large panel refracts and
+// shades more than a small control. 0 = off (every surface as before).
+uniform float thickness_gain;
+// The lens band and its falloff, per element (were EDGE_LENS_BAND/…_FALLOFF).
+uniform float lens_band;
+uniform float lens_falloff;
+// Slow wandering of the sample across the whole body, not only at the rim.
+// Not refraction: it is the uneven surface a poured liquid glass has.
+uniform float lens_noise;       // px
+uniform float lens_noise_scale; // 1/px; smaller = larger swirls
 uniform float edge_smoothing;
 uniform float profile_shape_n;
 uniform float ior;
@@ -69,7 +79,6 @@ uniform float blur_tex_h;
 //   profile_shape_n    - shape only (how square the dome is)
 // EDGE_LENS_FALLOFF weights the displacement by (1 - depth/bevel)^falloff so
 // it builds towards the rim. A slider for it would fight profile_shape_n.
-#define EDGE_LENS_FALLOFF 2.4
 
 // Hard limit (px) on how far the rim may sample. GlassGeometry.EDGE_LENS_REACH
 // sizes the blurred region from the same figure; change both together.
@@ -79,7 +88,6 @@ uniform float blur_tex_h;
 // acts. Fixed rather than tied to corner_radius, so every surface gets the
 // same lens from the same settings, as on macOS. A glass too small to hold
 // it gets the whole lens scaled down (lensScaleFor()).
-#define EDGE_LENS_BAND 22.0
 
 // Diagnostic switches, set through global._lgGlass. MaterialSettings seeds
 // them because an unset uniform reads 0.0.
@@ -406,14 +414,14 @@ float getHeight(vec2 p, vec2 b, vec2 corner, float band, float zScale) {
 // The bevel's width for a glass whose smaller half-extent is halfMin, px:
 // EDGE_LENS_BAND, or halfMin when the glass is too small to hold it.
 float lensBandFor(float halfMin) {
-    return max(min(EDGE_LENS_BAND, halfMin), 1.0);
+    return max(min(lens_band, halfMin), 1.0);
 }
 
 // How much the lens is scaled down to fit that band (1 = full size). The
 // dome height and the displacement are scaled by the same factor as the
 // band, so the surface keeps its slopes and the lens its shape.
 float lensScaleFor(float band) {
-    return band / max(EDGE_LENS_BAND, 1.0);
+    return band / max(lens_band, 1.0);
 }
 
 // Finite-difference step for the normal, scaled with the resolution.
@@ -569,6 +577,59 @@ vec2 shapeHeightGradient(vec2 p, vec2 b, float zScale, vec2 resolution) {
 #endif
 
 // UV displacement from refraction through the surface.
+
+// Value noise, two octaves; the CSS feTurbulence of the reference glass, at a
+// fraction of the cost.
+float noiseAt(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+    float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+    float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    float n1 = mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    vec2 p2 = p * 2.3 + vec2(19.7, 5.3);
+    vec2 i2 = floor(p2), f2 = fract(p2);
+    vec2 u2 = f2 * f2 * (3.0 - 2.0 * f2);
+    float e = fract(sin(dot(i2, vec2(127.1, 311.7))) * 43758.5453);
+    float g = fract(sin(dot(i2 + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+    float h = fract(sin(dot(i2 + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    float k = fract(sin(dot(i2 + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    float n2 = mix(mix(e, g, u2.x), mix(h, k, u2.x), u2.y);
+    return (n1 * 0.7 + n2 * 0.3) * 2.0 - 1.0;
+}
+
+// Wandering offset in px; the two axes sample the field apart so they do not
+// move together.
+vec2 getLensNoise(vec2 pixel) {
+    if (lens_noise <= 0.0)
+        return vec2(0.0);
+    vec2 p = pixel * lens_noise_scale;
+    return vec2(noiseAt(p), noiseAt(p + vec2(37.4, 71.9))) * lens_noise;
+}
+
+// A control of this many px is the reference the gain is measured against.
+const float THICKNESS_REF_PX = 220.0;
+// Cap, so the refraction stays inside EDGE_LENS_REACH and the blur rect's
+// margin keeps covering it.
+const float THICKNESS_MAX = 1.9;
+
+// How much thicker this surface is than a control of reference size, as a
+// multiplier on the refraction and the shadow. Only grows: a surface at or
+// below the reference keeps exactly its configured strength.
+float sizeThickness(vec2 resolution) {
+#ifdef LG_SHAPE_TEXTURE
+    // The clock is the reference this gain is tuned against.
+    return 1.0;
+#endif
+    float gain = clamp(thickness_gain, 0.0, 1.0);
+    if (gain <= 0.0)
+        return 1.0;
+    float geo = sqrt(max(resolution.x * resolution.y, 1.0));
+    float raw = clamp(pow(geo / THICKNESS_REF_PX, 0.5), 1.0, THICKNESS_MAX);
+    return 1.0 + (raw - 1.0) * gain;
+}
+
 vec2 getDisplacement(float d, vec3 normal, vec2 resolution) {
     if (d > 0.0)
         return vec2(0.0);
@@ -590,7 +651,7 @@ vec2 getDisplacement(float d, vec3 normal, vec2 resolution) {
     // displacement_scale is in pixels on both axes, so every surface shape
     // refracts the same. _computeBlurRect() sizes its margins from it.
     vec2 displacement = (refractedRay.xy / safe_z) *
-                        (displacement_scale / max(resolution, vec2(1.0)));
+                        (displacement_scale * sizeThickness(resolution) / max(resolution, vec2(1.0)));
 
     float max_disp_px = 0.30 * minRes;
     vec2 dispPx = displacement * resolution;
@@ -911,7 +972,8 @@ void main() {
 
     // Capped to the room the actor has, so the fade is never cut off.
     float maxRadius = max(shadow_max_radius, 5.0);
-    float effectiveRadius    = min(shadow_radius * dirRadius, maxRadius);
+    // Thicker glass casts a deeper shadow, as Apple's material does.
+    float effectiveRadius    = min(shadow_radius * dirRadius * sizeThickness(resolution), maxRadius);
 
     // A radius of 0 turns the shadow off; the radius floor below would
     // otherwise leave a thin dark band at the edge.
@@ -976,9 +1038,11 @@ void main() {
     float depthPx = max(-d, 0.0);
     float edgeT = clamp(1.0 - depthPx / bevelPx, 0.0, 1.0);
 
-    float lensShape = pow(edgeT, EDGE_LENS_FALLOFF);
+    float lensShape = pow(edgeT, lens_falloff);
 
-    vec2 dispPx = disp * resolution * lensShape * lensScale;
+    // Refraction at the rim, plus the body's own wandering. The noise is not
+    // weighted by lensShape, so it reaches the middle where the lens has ended.
+    vec2 dispPx = disp * resolution * lensShape * lensScale + getLensNoise(pixel_coord);
     float dispLenPx = length(dispPx);
     vec2 dispDirPx = dispPx / max(dispLenPx, 1.0e-4);
     if (dispLenPx > EDGE_LENS_REACH) {
@@ -992,7 +1056,7 @@ void main() {
     // footprint in the source. Computed analytically, since dFdx/dFdy are not
     // guaranteed on Cogl's GLES2 path: the weight's derivative plus the raw
     // field's change over the bevel, doubled for the rim's steepness.
-    float shapeRate = EDGE_LENS_FALLOFF * pow(edgeT, EDGE_LENS_FALLOFF - 1.0) / bevelPx;
+    float shapeRate = lens_falloff * pow(edgeT, lens_falloff - 1.0) / bevelPx;
     float footprintPx = 2.0 * dispLenPx * (shapeRate + 1.0 / bevelPx);
     vec2 footprintExt = (footprintPx > 2.0 && edge_taps_enabled > 0.5)
         ? dispDirPx * (min(footprintPx, 64.0) * 0.5) / resolution

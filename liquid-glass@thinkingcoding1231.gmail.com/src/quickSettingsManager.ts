@@ -204,6 +204,7 @@ export class QuickSettingsManager {
   private _openedFrom: Clutter.Actor | null = null;
   private _morphTickId: number = 0;
   private _morphSpeed: number = 1.0;
+  private _introScale: number = 0.62;
 
   private _tickId: number;
   private _contrastSampler: StageContrastSampler;
@@ -343,6 +344,7 @@ export class QuickSettingsManager {
     this._springScale.updateParams(this._springStiffness, this._springDamping, this._springMass);
     this._growFromButton = this._settings.get_boolean(this._key('grow-from-button'));
     this._morphSpeed = this._settings.get_double(this._key('morph-speed'));
+    this._introScale = this._settings.get_double(this._key('intro-scale'));
 
     this._applyTo = this._settings.get_int(this._key('apply-to')) === 1 ? 'toggles' : 'background';
     this._toggleBaseStrength = this._settings.get_double(this._key('toggle-tint-strength'));
@@ -399,6 +401,9 @@ export class QuickSettingsManager {
 
     connectSetting(this._key('morph-speed'), () => {
       this._morphSpeed = this._settings.get_double(this._key('morph-speed'));
+    });
+    connectSetting(this._key('intro-scale'), () => {
+      this._introScale = this._settings.get_double(this._key('intro-scale'));
     });
 
     connectSetting(this._key('spring-stiffness'), () => {
@@ -938,7 +943,7 @@ export class QuickSettingsManager {
       const button = this._buttonRect();
       const anchor = button ? this.animActor.transform_stage_point(button[0] + button[2] / 2, button[1] + button[3] / 2) : null;
       const right = Math.max(...rest.map(r => r![0] + r![2]));
-      intro.motion = new ToggleIntro(rest as number[][], anchor?.[0] ? [anchor[1], anchor[2]] : [right, 0], this._glassExpand);
+      intro.motion = new ToggleIntro(rest as number[][], anchor?.[0] ? [anchor[1], anchor[2]] : [right, 0], this._glassExpand, this._introScale);
       intro.pods = shown;
       intro.rest = rest as number[][];
       intro.saved = shown.map(pod => ({
@@ -953,7 +958,7 @@ export class QuickSettingsManager {
       intro.elapsed += Math.min(step, intro.elapsed === 0 ? INTRO_FIRST_STEP_S : INTRO_MAX_STEP_S);
     }
     intro.lastUs = now;
-    const frame = intro.motion.frame(intro.elapsed);
+    const frame = intro.motion.frame(intro.elapsed * this._morphSpeed);
     intro.pods.forEach((pod, i) => {
       if (!isActorValid(pod)) return;
       const [x, y, w, h] = intro.rest[i];

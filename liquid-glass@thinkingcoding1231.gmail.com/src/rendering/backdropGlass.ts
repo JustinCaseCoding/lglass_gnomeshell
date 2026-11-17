@@ -330,6 +330,17 @@ export const GlassActor = GObject.registerClass(
     setTintColor(r: number, g: number, b: number): void { this._renderer.setTintColor(r, g, b); }
     setTintStrength(strength: number): void { this._renderer.setTintStrength(strength); }
     setCornerRadius(radius: number): void { this._renderer.setCornerRadius(radius); }
+    setLensBand(band: number): void { this._renderer.setLensBand(band); }
+    setLensFalloff(falloff: number): void { this._renderer.setLensFalloff(falloff); }
+    setLensNoise(strength: number, scale: number): void { this._renderer.setLensNoise(strength, scale); }
+    setProfileShape(n: number): void { this._renderer.setProfileShape(n); }
+    setRimWidth(px: number): void { this._renderer.setRimWidth(px); }
+    setRimIntensity(value: number): void { this._renderer.setRimIntensity(value); }
+    setSpecularIntensity(value: number): void { this._renderer.setSpecularIntensity(value); }
+    setSheenIntensity(value: number): void { this._renderer.setSheenIntensity(value); }
+    setShadowRadius(px: number): void { this._renderer.setShadowRadius(px); }
+    setShadowIntensity(value: number): void { this._renderer.setShadowIntensity(value); }
+    setDisplacementScale(value: number): void { this._renderer.setDisplacementScale(value); }
     setAttachedEdge(edge: AttachedEdge, radius: number): void { this._renderer.setAttachedEdge(edge, radius); }
     setGrowths(growths: GlassGrowth[]): void { this._renderer.setGrowths(growths); }
     setAnimationScale(scale: number): void { this._renderer.setAnimationScale(scale); }

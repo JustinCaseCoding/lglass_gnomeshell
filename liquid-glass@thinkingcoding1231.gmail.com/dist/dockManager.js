@@ -19,6 +19,18 @@ const DOCK_MATERIAL = [
     ['dock-tint-strength', (g, s) => g.setTintStrength(s.get_double('dock-tint-strength'))],
     ['dock-blur-radius', (g, s) => g.setBlurRadius(s.get_int('dock-blur-radius'))],
     ['dock-corner-radius', (g, s) => g.setCornerRadius(s.get_double('dock-corner-radius'))],
+    ['dock-lens-band', (g, s) => g.setLensBand(s.get_double('dock-lens-band'))],
+    ['dock-lens-falloff', (g, s) => g.setLensFalloff(s.get_double('dock-lens-falloff'))],
+    ['dock-lens-noise', (g, s) => g.setLensNoise(s.get_double('dock-lens-noise'), s.get_double('dock-lens-noise-scale'))],
+    ['dock-lens-noise-scale', (g, s) => g.setLensNoise(s.get_double('dock-lens-noise'), s.get_double('dock-lens-noise-scale'))],
+    ['dock-profile-shape', (g, s) => g.setProfileShape(s.get_double('dock-profile-shape'))],
+    ['dock-rim-width', (g, s) => g.setRimWidth(s.get_double('dock-rim-width'))],
+    ['dock-rim-intensity', (g, s) => g.setRimIntensity(s.get_double('dock-rim-intensity'))],
+    ['dock-specular-intensity', (g, s) => g.setSpecularIntensity(s.get_double('dock-specular-intensity'))],
+    ['dock-sheen-intensity', (g, s) => g.setSheenIntensity(s.get_double('dock-sheen-intensity'))],
+    ['dock-shadow-radius', (g, s) => g.setShadowRadius(s.get_double('dock-shadow-radius'))],
+    ['dock-shadow-intensity', (g, s) => g.setShadowIntensity(s.get_double('dock-shadow-intensity'))],
+    ['dock-displacement-scale', (g, s) => g.setDisplacementScale(s.get_double('dock-displacement-scale'))],
     ['dock-brightness', (g, s) => g.setBrightness(s.get_double('dock-brightness'))],
     ['dock-contrast', (g, s) => g.setContrast(s.get_double('dock-contrast'))],
     ['dock-saturation', (g, s) => g.setSaturation(s.get_double('dock-saturation'))],
@@ -43,6 +55,16 @@ export function followDockMaterial(settings, glass) {
     // The attachment is applied with the geometry on the next frame, which a redraw brings.
     for (const key of ['dock-attach-to-edge', 'dock-edge-radius'])
         ids.push(settings.connect(`changed::${key}`, () => glass()?.queue_redraw()));
+    // The renderer binds these globally; a change there would overwrite the dock's own values.
+    for (const key of ['glass-rim-width', 'glass-rim-intensity', 'glass-specular-intensity',
+        'glass-sheen-intensity', 'shadow-radius', 'shadow-intensity'])
+        ids.push(settings.connect(`changed::${key}`, () => {
+            const current = glass();
+            if (!current)
+                return;
+            for (const [, apply] of DOCK_MATERIAL)
+                apply(current, settings);
+        }));
     return ids;
 }
 

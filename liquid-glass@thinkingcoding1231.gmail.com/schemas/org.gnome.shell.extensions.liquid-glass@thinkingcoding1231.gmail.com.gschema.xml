@@ -69,6 +69,90 @@
       <summary>Corner radius</summary>
     </key>
 
+    <key name="dock-lens-band" type="d">
+      <range min="4.0" max="96.0"/>
+      <default>30.0</default>
+      <summary>Lens band width</summary>
+      <description>How far in from the dock's edge the glass bends the backdrop, in pixels.</description>
+    </key>
+
+    <key name="dock-lens-noise" type="d">
+      <range min="0.0" max="80.0"/>
+      <default>18.0</default>
+      <summary>Liquid wander</summary>
+      <description>How many pixels the backdrop wanders across the whole dock, not only at its edge. A slow uneven field, like a poured liquid glass.</description>
+    </key>
+
+    <key name="dock-lens-noise-scale" type="d">
+      <range min="0.002" max="0.2"/>
+      <default>0.02</default>
+      <summary>Wander scale</summary>
+      <description>Size of the wandering field's swirls; smaller values make larger waves.</description>
+    </key>
+
+    <key name="dock-lens-falloff" type="d">
+      <range min="0.4" max="4.0"/>
+      <default>1.0</default>
+      <summary>Lens falloff</summary>
+      <description>How much the refraction favours the rim over the body. 1 bends evenly across the whole cross-section.</description>
+    </key>
+
+    <key name="dock-displacement-scale" type="d">
+      <range min="1.0" max="120.0"/>
+      <default>10.5</default>
+      <summary>Refraction strength</summary>
+      <description>How far the glass bends the backdrop, in pixels. Raising it makes the dock refract harder than the other surfaces without touching them.</description>
+    </key>
+
+    <key name="dock-rim-width" type="d">
+      <range min="0.0" max="40.0"/>
+      <default>2.3</default>
+      <summary>Edge light width</summary>
+      <description>Width in pixels of the bright line along the dock's edge.</description>
+    </key>
+
+    <key name="dock-rim-intensity" type="d">
+      <range min="0.0" max="2.0"/>
+      <default>0.5</default>
+      <summary>Edge light intensity</summary>
+      <description>Brightness of the line along the dock's edge.</description>
+    </key>
+
+    <key name="dock-specular-intensity" type="d">
+      <range min="0.0" max="2.0"/>
+      <default>0.0</default>
+      <summary>Specular highlight</summary>
+      <description>Strength of the sharp light spot the light angle puts on the dock, like a wet surface's glint.</description>
+    </key>
+
+    <key name="dock-sheen-intensity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.0</default>
+      <summary>Inner sheen</summary>
+      <description>A soft glow spread over the dock, not concentrated at its edge.</description>
+    </key>
+
+    <key name="dock-shadow-radius" type="d">
+      <range min="0.0" max="120.0"/>
+      <default>50.0</default>
+      <summary>Shadow radius</summary>
+      <description>How far the dock's drop shadow reaches, in pixels.</description>
+    </key>
+
+    <key name="dock-shadow-intensity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.22</default>
+      <summary>Shadow intensity</summary>
+      <description>Darkness of the dock's drop shadow.</description>
+    </key>
+
+    <key name="dock-profile-shape" type="d">
+      <range min="1.2" max="6.0"/>
+      <default>2.0</default>
+      <summary>Surface profile</summary>
+      <description>Exponent of the surface's superellipse across its thickness. 2 is a circle.</description>
+    </key>
+
     <key name="enable-menu-glass" type="b">
       <default>true</default>
       <summary>Enable glass effect for Menus</summary>
@@ -443,6 +527,12 @@
       <summary>Menu morph speed</summary>
       <description>How fast the menu grows out of the button, and how fast it shrinks back into it. Default speed is 1.0</description>
     </key>
+    <key name="quick-settings-intro-scale" type="d">
+      <default>0.62</default>
+      <range min="0.3" max="0.95"/>
+      <summary>Button intro start size</summary>
+      <description>How small the buttons start when the menu opens in individual-button mode, as a share of their size at rest. Lower values make the spring-out more pronounced.</description>
+    </key>
     <key name="quick-settings-spring-stiffness" type="d">
       <default>120.0</default>
       <summary>Spring stiffness</summary>
@@ -742,6 +832,12 @@
       <description>Controls the superellipse profile shape of the glass surface curvature.</description>
     </key>
 
+    <key name="glass-thickness-gain" type="d">
+      <default>1.0</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Thickness grows with size</summary>
+      <description>As in Apple's Liquid Glass, a larger surface acts as a thicker piece of glass and refracts and shades more. 1 = on, 0 = every surface as set. Surfaces at or below the reference size are not changed.</description>
+    </key>
     <key name="glass-ior" type="d">
       <default>2.40</default>
       <summary>Index of Refraction (IOR)</summary>
@@ -1088,6 +1184,30 @@
       <summary>Where the glass clock is</summary>
       <description>"top-left", "top-right", "bottom-left", "bottom-right" or "center" of the primary monitor, unless it was dragged.</description>
     </key>
+    <key name="glass-clock-depth" type="b">
+      <default>false</default>
+      <summary>The glass clock stands behind what is near in the wallpaper</summary>
+      <description>The wallpaper is analysed on this computer for how near its parts are and for its subject, and the clock is not drawn where a mountain ridge, a building or the subject is in front of it. Needs the models downloaded from the preferences. A wallpaper with nothing to stand behind shows the clock as usual.</description>
+    </key>
+    <key name="glass-clock-depth-auto" type="b">
+      <default>true</default>
+      <summary>Analyse a new wallpaper by itself</summary>
+      <description>A wallpaper not seen before is analysed a few seconds after it is set. Turned off, only when asked from the preferences.</description>
+    </key>
+    <key name="glass-clock-depth-request" type="i">
+      <default>0</default>
+      <summary>Raised by the preferences to have the wallpaper analysed now</summary>
+    </key>
+    <key name="glass-clock-depth-progress" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>How far the wallpaper analysis has come (%), for the preferences</summary>
+    </key>
+    <key name="glass-clock-depth-status" type="s">
+      <default>""</default>
+      <summary>What the wallpaper analysis is doing, for the preferences</summary>
+      <description>Written by the extension: off, no-model, unsupported, waiting, analysing, ready or failed.</description>
+    </key>
     <key name="glass-clock-font" type="s">
       <default>"Barlow Condensed Light"</default>
       <summary>Font of the glass clock</summary>
@@ -1150,30 +1270,6 @@
     <key name="glass-clock-saturation" type="d">
       <default>1.3</default>
       <summary>Saturation</summary>
-    </key>
-    <key name="glass-clock-depth" type="b">
-      <default>false</default>
-      <summary>The glass clock stands behind what is near in the wallpaper</summary>
-      <description>The wallpaper is analysed on this computer for how near its parts are and for its subject, and the clock is not drawn where a mountain ridge, a building or the subject is in front of it. Needs the models downloaded from the preferences. A wallpaper with nothing to stand behind shows the clock as usual.</description>
-    </key>
-    <key name="glass-clock-depth-auto" type="b">
-      <default>true</default>
-      <summary>Analyse a new wallpaper by itself</summary>
-      <description>A wallpaper not seen before is analysed a few seconds after it is set. Turned off, only when asked from the preferences.</description>
-    </key>
-    <key name="glass-clock-depth-request" type="i">
-      <default>0</default>
-      <summary>Raised by the preferences to have the wallpaper analysed now</summary>
-    </key>
-    <key name="glass-clock-depth-progress" type="i">
-      <range min="0" max="100"/>
-      <default>0</default>
-      <summary>How far the wallpaper analysis has come (%), for the preferences</summary>
-    </key>
-    <key name="glass-clock-depth-status" type="s">
-      <default>""</default>
-      <summary>What the wallpaper analysis is doing, for the preferences</summary>
-      <description>Written by the extension: off, no-model, unsupported, waiting, analysing, ready or failed.</description>
     </key>
 
     <key name="icon-style-dock" type="b">
