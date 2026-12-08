@@ -170,7 +170,7 @@ test('Smooth uses critically damped motion across menus without changing their a
     const damping = f.values.get(`${surface}-spring-damping`);
     assert.ok(damping >= 2 * Math.sqrt(f.values.get(`${surface}-spring-stiffness`) * f.values.get(`${surface}-spring-mass`)));
   }
-  assert.equal(f.values.get('menu-blur-radius'), 8);
+  assert.equal(f.values.get('menu-blur-radius'), 2);
   f.row('Animations').selected = 0;
   assert.equal(f.values.get('enable-menu-animation'), false);
 });

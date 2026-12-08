@@ -85,15 +85,15 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="dock-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.16</default>
       <summary>Tint strength</summary>
     </key>
     <key name="dock-blur-radius" type="i">
-      <default>4</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="dock-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the dock.</description>
     </key>
@@ -103,13 +103,97 @@
       <description>Adjusts the contrast of the dock.</description>
     </key>
     <key name="dock-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the dock.</description>
     </key>
     <key name="dock-corner-radius" type="d">
       <default>30.0</default>
       <summary>Corner radius</summary>
+    </key>
+
+    <key name="dock-lens-band" type="d">
+      <range min="4.0" max="96.0"/>
+      <default>30.0</default>
+      <summary>Lens band width</summary>
+      <description>How far in from the dock's edge the glass bends the backdrop, in pixels.</description>
+    </key>
+
+    <key name="dock-lens-noise" type="d">
+      <range min="0.0" max="80.0"/>
+      <default>18.0</default>
+      <summary>Liquid wander</summary>
+      <description>How many pixels the backdrop wanders across the whole dock, not only at its edge. A slow uneven field, like a poured liquid glass.</description>
+    </key>
+
+    <key name="dock-lens-noise-scale" type="d">
+      <range min="0.002" max="0.2"/>
+      <default>0.02</default>
+      <summary>Wander scale</summary>
+      <description>Size of the wandering field's swirls; smaller values make larger waves.</description>
+    </key>
+
+    <key name="dock-lens-falloff" type="d">
+      <range min="0.4" max="4.0"/>
+      <default>1.0</default>
+      <summary>Lens falloff</summary>
+      <description>How much the refraction favours the rim over the body. 1 bends evenly across the whole cross-section.</description>
+    </key>
+
+    <key name="dock-displacement-scale" type="d">
+      <range min="1.0" max="120.0"/>
+      <default>10.5</default>
+      <summary>Refraction strength</summary>
+      <description>How far the glass bends the backdrop, in pixels. Raising it makes the dock refract harder than the other surfaces without touching them.</description>
+    </key>
+
+    <key name="dock-rim-width" type="d">
+      <range min="0.0" max="40.0"/>
+      <default>2.3</default>
+      <summary>Edge light width</summary>
+      <description>Width in pixels of the bright line along the dock's edge.</description>
+    </key>
+
+    <key name="dock-rim-intensity" type="d">
+      <range min="0.0" max="2.0"/>
+      <default>0.5</default>
+      <summary>Edge light intensity</summary>
+      <description>Brightness of the line along the dock's edge.</description>
+    </key>
+
+    <key name="dock-specular-intensity" type="d">
+      <range min="0.0" max="2.0"/>
+      <default>0.0</default>
+      <summary>Specular highlight</summary>
+      <description>Strength of the sharp light spot the light angle puts on the dock, like a wet surface's glint.</description>
+    </key>
+
+    <key name="dock-sheen-intensity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.0</default>
+      <summary>Inner sheen</summary>
+      <description>A soft glow spread over the dock, not concentrated at its edge.</description>
+    </key>
+
+    <key name="dock-shadow-radius" type="d">
+      <range min="0.0" max="120.0"/>
+      <default>50.0</default>
+      <summary>Shadow radius</summary>
+      <description>How far the dock's drop shadow reaches, in pixels.</description>
+    </key>
+
+    <key name="dock-shadow-intensity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.22</default>
+      <summary>Shadow intensity</summary>
+      <description>Darkness of the dock's drop shadow.</description>
+    </key>
+
+    <key name="dock-profile-shape" type="d">
+      <range min="1.2" max="6.0"/>
+      <default>2.0</default>
+      <summary>Surface profile</summary>
+      <description>Exponent of the surface's superellipse across its thickness. 2 is a circle.</description>
     </key>
 
     <key name="enable-menu-glass" type="b">
@@ -181,11 +265,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="menu-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="menu-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="enable-keyboard-menu-glass" type="b">
@@ -300,15 +384,15 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="panel-menu-tint-strength" type="d">
-      <default>0.50</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="panel-menu-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="panel-menu-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="panel-menu-contrast" type="d">
@@ -316,7 +400,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="panel-menu-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="panel-menu-corner-radius" type="d">
@@ -383,7 +467,7 @@
       <summary>Corner radius</summary>
     </key>
     <key name="menu-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the menu.</description>
     </key>
@@ -393,7 +477,7 @@
       <description>Adjusts the contrast of the menu.</description>
     </key>
     <key name="menu-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the menu.</description>
     </key>
@@ -428,11 +512,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="notification-tint-strength" type="d">
-      <default>0.36</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="notification-blur-radius" type="i">
-      <default>10</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="notification-corner-radius" type="d">
@@ -448,7 +532,7 @@
       <summary>Y offset</summary>
     </key>
     <key name="notification-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the notifications.</description>
     </key>
@@ -458,7 +542,7 @@
       <description>Adjusts the contrast of the notifications.</description>
     </key>
     <key name="notification-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the notifications.</description>
     </key>
@@ -485,6 +569,12 @@
       <default>1.0</default>
       <summary>Menu morph speed</summary>
       <description>How fast the menu grows out of the button, and how fast it shrinks back into it. Default speed is 1.0</description>
+    </key>
+    <key name="quick-settings-intro-scale" type="d">
+      <default>0.62</default>
+      <range min="0.3" max="0.95"/>
+      <summary>Button intro start size</summary>
+      <description>How small the buttons start when the menu opens in individual-button mode, as a share of their size at rest. Lower values make the spring-out more pronounced.</description>
     </key>
     <key name="quick-settings-spring-stiffness" type="d">
       <default>120.0</default>
@@ -526,12 +616,12 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="quick-settings-tint-strength" type="d">
-      <default>0.36</default>
+      <default>0.24</default>
       <summary>Custom color strength</summary>
       <description>How strongly quick-settings-tint-color is applied. Independent of quick-settings-toggle-tint-strength.</description>
     </key>
     <key name="quick-settings-blur-radius" type="i">
-      <default>5</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="quick-settings-corner-radius" type="d">
@@ -551,7 +641,7 @@
       <summary>X offset</summary>
     </key>
     <key name="quick-settings-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the quick settings.</description>
     </key>
@@ -561,7 +651,7 @@
       <description>Adjusts the contrast of the quick settings.</description>
     </key>
     <key name="quick-settings-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the quick settings.</description>
     </key>
@@ -603,11 +693,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="osd-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="osd-blur-radius" type="i">
-      <default>5</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="osd-corner-radius" type="d">
@@ -623,7 +713,7 @@
       <summary>Y offset</summary>
     </key>
     <key name="osd-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the on-screen displays.</description>
     </key>
@@ -633,7 +723,7 @@
       <description>Adjusts the contrast of the on-screen displays.</description>
     </key>
     <key name="osd-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the on-screen displays.</description>
     </key>
@@ -673,11 +763,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="application-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="application-blur-radius" type="i">
-      <default>12</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="application-corner-radius" type="d">
@@ -690,7 +780,7 @@
       <description>Opacity of the window content layer to let the glass effect show through (0.0 to 1.0).</description>
     </key>
     <key name="application-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the brightness of the glass effect behind application windows.</description>
     </key>
@@ -700,7 +790,7 @@
       <description>Adjusts the contrast of the glass effect behind application windows.</description>
     </key>
     <key name="application-saturation" type="d">
-      <default>1.0</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the glass effect behind application windows.</description>
     </key>
@@ -717,11 +807,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="desktop-menu-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="desktop-menu-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="desktop-menu-corner-radius" type="d">
@@ -734,7 +824,7 @@
       <description>Opacity of the menu's own content layer to let the glass effect show through (0.0 to 1.0).</description>
     </key>
     <key name="desktop-menu-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the brightness of the glass effect behind the desktop menu.</description>
     </key>
@@ -744,7 +834,7 @@
       <description>Adjusts the contrast of the glass effect behind the desktop menu.</description>
     </key>
     <key name="desktop-menu-saturation" type="d">
-      <default>1.0</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the glass effect behind the desktop menu.</description>
     </key>
@@ -785,6 +875,12 @@
       <description>Controls the superellipse profile shape of the glass surface curvature.</description>
     </key>
 
+    <key name="glass-thickness-gain" type="d">
+      <default>1.0</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Thickness grows with size</summary>
+      <description>As in Apple's Liquid Glass, a larger surface acts as a thicker piece of glass and refracts and shades more. 1 = on, 0 = every surface as set. Surfaces at or below the reference size are not changed.</description>
+    </key>
     <key name="glass-ior" type="d">
       <default>2.40</default>
       <summary>Index of Refraction (IOR)</summary>
@@ -910,11 +1006,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="top-bar-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="top-bar-blur-radius" type="i">
-      <default>5</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="top-bar-corner-radius" type="d">
@@ -923,7 +1019,7 @@
       <description>Anything from half the bar's height up makes round ends.</description>
     </key>
     <key name="top-bar-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="top-bar-contrast" type="d">
@@ -931,7 +1027,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="top-bar-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="top-bar-margin-top" type="i">
@@ -1092,11 +1188,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="desktop-widget-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="desktop-widget-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="desktop-widget-corner-radius" type="d">
@@ -1104,7 +1200,7 @@
       <summary>Corner radius</summary>
     </key>
     <key name="desktop-widget-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="desktop-widget-contrast" type="d">
@@ -1112,7 +1208,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="desktop-widget-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="desktop-widget-enable-adaptive-text-color" type="b">
@@ -1195,6 +1291,30 @@
       <summary>Where the glass clock is</summary>
       <description>"top-left", "top-right", "bottom-left", "bottom-right" or "center" of the primary monitor, unless it was dragged.</description>
     </key>
+    <key name="glass-clock-depth" type="b">
+      <default>false</default>
+      <summary>The glass clock stands behind what is near in the wallpaper</summary>
+      <description>The wallpaper is analysed on this computer for how near its parts are and for its subject, and the clock is not drawn where a mountain ridge, a building or the subject is in front of it. Needs the models downloaded from the preferences. A wallpaper with nothing to stand behind shows the clock as usual.</description>
+    </key>
+    <key name="glass-clock-depth-auto" type="b">
+      <default>true</default>
+      <summary>Analyse a new wallpaper by itself</summary>
+      <description>A wallpaper not seen before is analysed a few seconds after it is set. Turned off, only when asked from the preferences.</description>
+    </key>
+    <key name="glass-clock-depth-request" type="i">
+      <default>0</default>
+      <summary>Raised by the preferences to have the wallpaper analysed now</summary>
+    </key>
+    <key name="glass-clock-depth-progress" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>How far the wallpaper analysis has come (%), for the preferences</summary>
+    </key>
+    <key name="glass-clock-depth-status" type="s">
+      <default>""</default>
+      <summary>What the wallpaper analysis is doing, for the preferences</summary>
+      <description>Written by the extension: off, no-model, unsupported, waiting, analysing, ready or failed.</description>
+    </key>
     <key name="glass-clock-font" type="s">
       <default>"Barlow Condensed Light"</default>
       <summary>Font of the glass clock</summary>
@@ -1257,30 +1377,6 @@
     <key name="glass-clock-saturation" type="d">
       <default>1.3</default>
       <summary>Saturation</summary>
-    </key>
-    <key name="glass-clock-depth" type="b">
-      <default>false</default>
-      <summary>The glass clock stands behind what is near in the wallpaper</summary>
-      <description>The wallpaper is analysed on this computer for how near its parts are and for its subject, and the clock is not drawn where a mountain ridge, a building or the subject is in front of it. Needs the models downloaded from the preferences. A wallpaper with nothing to stand behind shows the clock as usual.</description>
-    </key>
-    <key name="glass-clock-depth-auto" type="b">
-      <default>true</default>
-      <summary>Analyse a new wallpaper by itself</summary>
-      <description>A wallpaper not seen before is analysed a few seconds after it is set. Turned off, only when asked from the preferences.</description>
-    </key>
-    <key name="glass-clock-depth-request" type="i">
-      <default>0</default>
-      <summary>Raised by the preferences to have the wallpaper analysed now</summary>
-    </key>
-    <key name="glass-clock-depth-progress" type="i">
-      <range min="0" max="100"/>
-      <default>0</default>
-      <summary>How far the wallpaper analysis has come (%), for the preferences</summary>
-    </key>
-    <key name="glass-clock-depth-status" type="s">
-      <default>""</default>
-      <summary>What the wallpaper analysis is doing, for the preferences</summary>
-      <description>Written by the extension: off, no-model, unsupported, waiting, analysing, ready or failed.</description>
     </key>
 
     <key name="icon-style-dock" type="b">
@@ -1379,11 +1475,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="launcher-tint-strength" type="d">
-      <default>0.5</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="launcher-blur-radius" type="i">
-      <default>12</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="launcher-corner-radius" type="d">
@@ -1409,7 +1505,7 @@
       <description>Size of the application icons on the pinned items page, in logical pixels. The page fits as many columns as its width allows and spreads the tiles over the row.</description>
     </key>
     <key name="launcher-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="launcher-contrast" type="d">
@@ -1417,7 +1513,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="launcher-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="launcher-enable-adaptive-text-color" type="b">

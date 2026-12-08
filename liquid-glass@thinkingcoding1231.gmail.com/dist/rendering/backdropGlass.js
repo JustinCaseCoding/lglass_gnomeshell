@@ -315,6 +315,28 @@ export const GlassActor = GObject.registerClass(class GlassActor extends Clutter
 
     setCornerRadius(radius) { this._renderer.setCornerRadius(radius); }
 
+    setLensBand(band) { this._renderer.setLensBand(band); }
+
+    setLensFalloff(falloff) { this._renderer.setLensFalloff(falloff); }
+
+    setLensNoise(strength, scale) { this._renderer.setLensNoise(strength, scale); }
+
+    setProfileShape(n) { this._renderer.setProfileShape(n); }
+
+    setRimWidth(px) { this._renderer.setRimWidth(px); }
+
+    setRimIntensity(value) { this._renderer.setRimIntensity(value); }
+
+    setSpecularIntensity(value) { this._renderer.setSpecularIntensity(value); }
+
+    setSheenIntensity(value) { this._renderer.setSheenIntensity(value); }
+
+    setShadowRadius(px) { this._renderer.setShadowRadius(px); }
+
+    setShadowIntensity(value) { this._renderer.setShadowIntensity(value); }
+
+    setDisplacementScale(value) { this._renderer.setDisplacementScale(value); }
+
     setAttachedEdge(edge, radius) { this._renderer.setAttachedEdge(edge, radius); }
 
     setGrowths(growths) { this._renderer.setGrowths(growths); }

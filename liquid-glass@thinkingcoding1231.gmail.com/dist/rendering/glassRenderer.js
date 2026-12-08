@@ -234,6 +234,68 @@ export class GlassRenderer {
         this._repaintIfDirty();
     }
 
+    // Width (px) of the edge band the lens acts over; see lensBandFor() in glass.frag.
+    setLensBand(band) {
+        this.uniforms.set('lens_band', band);
+        this._repaintIfDirty();
+    }
+
+    // How much the displacement favours the rim over the body.
+    setLensFalloff(falloff) {
+        this.uniforms.set('lens_falloff', falloff);
+        this._repaintIfDirty();
+    }
+
+    // Slow wandering of the sample across the whole body, in px.
+    setLensNoise(strength, scale) {
+        this.uniforms.set('lens_noise', strength);
+        this.uniforms.set('lens_noise_scale', scale);
+        this._repaintIfDirty();
+    }
+
+    // Exponent of the surface's superellipse across its thickness; 2 is a circle.
+    setProfileShape(n) {
+        this.uniforms.set('profile_shape_n', n);
+        this._repaintIfDirty();
+    }
+
+    // Per-element versions of the global rim, specular, sheen and shadow look.
+    setRimWidth(px) {
+        this.uniforms.set('rim_width', px);
+        this._repaintIfDirty();
+    }
+
+    setRimIntensity(value) {
+        this.uniforms.set('rim_intensity', value);
+        this._repaintIfDirty();
+    }
+
+    setSpecularIntensity(value) {
+        this.uniforms.set('specular_intensity', value);
+        this._repaintIfDirty();
+    }
+
+    setSheenIntensity(value) {
+        this.uniforms.set('sheen_intensity', value);
+        this._repaintIfDirty();
+    }
+
+    setShadowRadius(px) {
+        this.uniforms.set('shadow_radius', px);
+        this._repaintIfDirty();
+    }
+
+    setShadowIntensity(value) {
+        this.uniforms.set('shadow_intensity', value);
+        this._repaintIfDirty();
+    }
+
+    /** How far the glass bends the backdrop, in px, for this element alone. */
+    setDisplacementScale(value) {
+        this.material.setDisplacementScale(value);
+        this._repaintIfDirty();
+    }
+
     /** Grows the glass out of `edge`, flaring into it with fillets of `radius` px. */
     setAttachedEdge(edge, radius) {
         this.uniforms.set('attach_edge', ATTACHED_EDGES.indexOf(edge));
@@ -745,6 +807,8 @@ export class MaterialSettings {
     _setDiagnostics;
     _repaintIfDirty;
     _settingsIds = [];
+    // The element's own refraction strength; null means the global setting.
+    _displacementBase = null;
 
     constructor(_settings, _uniforms, _blur, _setDiagnostics, _repaintIfDirty) {
         this._settings = _settings;
@@ -792,6 +856,10 @@ export class MaterialSettings {
         this._uniforms.set('multi_region_mode', 0.0);
         this._uniforms.set('region_count', 0.0);
         // An unset uniform reads 0.0, which would disable these.
+        this._uniforms.set('lens_band', 22.0);
+        this._uniforms.set('lens_falloff', 2.4);
+        this._uniforms.set('lens_noise', 0.0);
+        this._uniforms.set('lens_noise_scale', 0.02);
         this._uniforms.set('early_exit_enabled', 1.0);
         this._uniforms.set('debug_view', 0.0);
         // Zero means the whole actor until the paint path computes the rect.
@@ -811,6 +879,7 @@ export class MaterialSettings {
             // Without settings, the schema's defaults.
             this._uniforms.set('max_z', 88.0);
             this._uniforms.set('displacement_scale', 10.5);
+            this._uniforms.set('thickness_gain', 1.0);
             this._uniforms.set('edge_smoothing', 0.5);
             this._uniforms.set('profile_shape_n', 3.6);
             this._uniforms.set('ior', 2.40);
@@ -847,6 +916,7 @@ export class MaterialSettings {
         const mappings = [
             { key: 'glass-max-z', uniform: 'max_z' },
             { key: 'glass-displacement-scale', uniform: 'displacement_scale' },
+            { key: 'glass-thickness-gain', uniform: 'thickness_gain' },
             { key: 'glass-edge-smoothing', uniform: 'edge_smoothing' },
             { key: 'glass-profile-shape-n', uniform: 'profile_shape_n' },
             { key: 'glass-ior', uniform: 'ior' },
@@ -922,11 +992,18 @@ export class MaterialSettings {
         this._settingsIds.push(diagId);
     }
 
+    /** How far the glass bends the backdrop, in px, for this element alone. */
+    setDisplacementScale(value) {
+        this._displacementBase = value;
+        this._uniforms.set('displacement_scale', value);
+    }
+
     setAnimationScale(scale) {
         const settings = this._settings;
         if (!settings)
             return false;
-        this._uniforms.set('displacement_scale', settings.get_double('glass-displacement-scale') * scale);
+        const base = this._displacementBase ?? settings.get_double('glass-displacement-scale');
+        this._uniforms.set('displacement_scale', base * scale);
         this._uniforms.set('max_z', settings.get_double('glass-max-z') * scale);
         // The color separation is a fraction of the displacement, so it already
         // scales with it.

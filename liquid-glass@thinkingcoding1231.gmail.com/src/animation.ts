@@ -1184,10 +1184,12 @@ export interface IntroFrame {
 export class ToggleIntro {
   private _center: [number, number];
   private _speeds: number[];
+  private _startScale: number;
   // Pairs of buttons and the least gap kept between them.
   private _pairs: { i: number, j: number, gap: number }[] = [];
 
-  constructor(private _rects: number[][], anchor: [number, number], expand: number) {
+  constructor(private _rects: number[][], anchor: [number, number], expand: number, startScale: number = START_SCALE) {
+    this._startScale = startScale;
     const x0 = Math.min(..._rects.map(r => r[0]));
     const y0 = Math.min(..._rects.map(r => r[1]));
     const x1 = Math.max(..._rects.map(r => r[0] + r[2]));
@@ -1213,7 +1215,7 @@ export class ToggleIntro {
     const [cx, cy] = this._center;
     const progress = this._speeds.map(speed => introProgress(t * speed));
     const rects = this._rects.map((r, i) => {
-      const k = START_SCALE + (1 - START_SCALE) * progress[i];
+      const k = this._startScale + (1 - this._startScale) * progress[i];
       const mx = cx + (r[0] + r[2] / 2 - cx) * k;
       const my = cy + (r[1] + r[3] / 2 - cy) * k;
       return [mx - r[2] * k / 2, my - r[3] * k / 2, r[2] * k, r[3] * k];

@@ -104,7 +104,14 @@ const APPEARANCE = [
 
 const LAYOUT = {
   dock: [['glass-expand', 'Glass expansion', 0, 50, 1], ['margin-bottom', 'Edge spacing', -5, 30, 1],
-  ['space-edge', 'Space between the apps and the screen edge', -1, 40, 1], ['space-far', 'Space on the apps\' other side', -1, 40, 1]],
+  ['space-edge', 'Space between the apps and the screen edge', -1, 40, 1], ['space-far', 'Space on the apps\' other side', -1, 40, 1],
+  ['lens-band', 'Lens depth', 4, 96, 1], ['lens-falloff', 'Rim / body balance', 0.4, 4, 0.1],
+  ['profile-shape', 'Surface curve', 1.2, 6, 0.1], ['lens-noise', 'Surface wander', 0, 80, 1],
+  ['lens-noise-scale', 'Wander scale', 0.002, 0.2, 0.001],
+  ['displacement-scale', 'Refraction', 1, 120, 1], ['rim-width', 'Edge light width', 0, 40, 0.5],
+  ['rim-intensity', 'Edge light', 0, 2, 0.05], ['specular-intensity', 'Gloss', 0, 2, 0.05],
+  ['sheen-intensity', 'Sheen', 0, 1, 0.05], ['shadow-radius', 'Shadow reach', 0, 120, 1],
+  ['shadow-intensity', 'Shadow', 0, 1, 0.02]],
   menu: [['glass-expand', 'Glass expansion', 0, 50, 1], ['x-offset', 'Horizontal offset', -200, 200, 1],
   ['y-offset', 'Vertical offset', -50, 100, 1], ['scale', 'Menu scale', 0.5, 1, 0.01]],
   'panel-menu': [['glass-expand', 'Glass expansion', 0, 50, 1], ['x-offset', 'Horizontal offset', -200, 200, 1],
@@ -732,7 +739,11 @@ function addMotion(group, controls, surface) {
   // Spring constants and intervals mean their number; no slider.
   const morphBranch = new ToggleBranch(morphToggle, 2);
   morphBranch.add(controls.number(group, 'Morph speed', [`${surface}-morph-speed`], 0.1, 3, 0.1), 0);
-  for (const row of addNumbers(group, controls, SPRING, `${surface}-`, false).values()) morphBranch.add(row, 1);
+  for (const row of addNumbers(group, controls, SPRING, `${surface}-`, true).values()) morphBranch.add(row, 1);
+  // Individual-button mode: how small the buttons start before they spring out.
+  if (surface === 'quick-settings')
+    branch.add(controls.number(group, 'Button intro start size', ['quick-settings-intro-scale'], 0.3, 0.95, 0.01,
+      'How small the buttons start when the menu opens. Lower is more pronounced', { slider: true }));
   const keys = surface === 'quick-settings' ? [key, 'quick-settings-apply-to'] : [key];
   controls.watch(keys, () => {
     const panel = surface !== 'quick-settings' || controls.settings.get_value('quick-settings-apply-to').deep_unpack() === 0;
@@ -1139,6 +1150,9 @@ export function buildPreferences(window, settings) {
     { title: 'Inward', patch: { 'glass-lens-inward': true } },
   ], 'Whether the glass bulges out or dips in at its edge', false);
   controls.number(rendering, 'Refraction', ['glass-displacement-scale'], 0, 200, 1, '', { slider: true });
+  controls.number(rendering, 'Thickness grows with size', ['glass-thickness-gain'], 0, 1, 0.05,
+    'A larger surface acts as thicker glass and refracts and shades more. Surfaces at or below the reference size are left as they are',
+    { slider: true });
   controls.number(rendering, 'Edge light', ['glass-rim-intensity'], 0, 5, 0.1, '', { slider: true });
   controls.choice(rendering, 'Shadows', [
     { title: 'Off', patch: { 'shadow-intensity': 0 } },
