@@ -42,15 +42,15 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="dock-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.16</default>
       <summary>Tint strength</summary>
     </key>
     <key name="dock-blur-radius" type="i">
-      <default>4</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="dock-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the dock.</description>
     </key>
@@ -60,7 +60,7 @@
       <description>Adjusts the contrast of the dock.</description>
     </key>
     <key name="dock-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the dock.</description>
     </key>
@@ -222,11 +222,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="menu-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="menu-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="enable-keyboard-menu-glass" type="b">
@@ -341,15 +341,15 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="panel-menu-tint-strength" type="d">
-      <default>0.50</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="panel-menu-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="panel-menu-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="panel-menu-contrast" type="d">
@@ -357,7 +357,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="panel-menu-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="panel-menu-corner-radius" type="d">
@@ -424,7 +424,7 @@
       <summary>Corner radius</summary>
     </key>
     <key name="menu-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the menu.</description>
     </key>
@@ -434,7 +434,7 @@
       <description>Adjusts the contrast of the menu.</description>
     </key>
     <key name="menu-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the menu.</description>
     </key>
@@ -469,11 +469,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="notification-tint-strength" type="d">
-      <default>0.36</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="notification-blur-radius" type="i">
-      <default>10</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="notification-corner-radius" type="d">
@@ -489,7 +489,7 @@
       <summary>Y offset</summary>
     </key>
     <key name="notification-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the notifications.</description>
     </key>
@@ -499,7 +499,7 @@
       <description>Adjusts the contrast of the notifications.</description>
     </key>
     <key name="notification-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the notifications.</description>
     </key>
@@ -573,12 +573,12 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="quick-settings-tint-strength" type="d">
-      <default>0.36</default>
+      <default>0.24</default>
       <summary>Custom color strength</summary>
       <description>How strongly quick-settings-tint-color is applied. Independent of quick-settings-toggle-tint-strength.</description>
     </key>
     <key name="quick-settings-blur-radius" type="i">
-      <default>5</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="quick-settings-corner-radius" type="d">
@@ -598,7 +598,7 @@
       <summary>X offset</summary>
     </key>
     <key name="quick-settings-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the quick settings.</description>
     </key>
@@ -608,7 +608,7 @@
       <description>Adjusts the contrast of the quick settings.</description>
     </key>
     <key name="quick-settings-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the quick settings.</description>
     </key>
@@ -650,11 +650,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="osd-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="osd-blur-radius" type="i">
-      <default>5</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="osd-corner-radius" type="d">
@@ -670,7 +670,7 @@
       <summary>Y offset</summary>
     </key>
     <key name="osd-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the overall brightness of the on-screen displays.</description>
     </key>
@@ -680,7 +680,7 @@
       <description>Adjusts the contrast of the on-screen displays.</description>
     </key>
     <key name="osd-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the on-screen displays.</description>
     </key>
@@ -720,11 +720,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="application-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="application-blur-radius" type="i">
-      <default>12</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="application-corner-radius" type="d">
@@ -737,7 +737,7 @@
       <description>Opacity of the window content layer to let the glass effect show through (0.0 to 1.0).</description>
     </key>
     <key name="application-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the brightness of the glass effect behind application windows.</description>
     </key>
@@ -747,7 +747,7 @@
       <description>Adjusts the contrast of the glass effect behind application windows.</description>
     </key>
     <key name="application-saturation" type="d">
-      <default>1.0</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the glass effect behind application windows.</description>
     </key>
@@ -764,11 +764,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="desktop-menu-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="desktop-menu-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="desktop-menu-corner-radius" type="d">
@@ -781,7 +781,7 @@
       <description>Opacity of the menu's own content layer to let the glass effect show through (0.0 to 1.0).</description>
     </key>
     <key name="desktop-menu-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
       <description>Adjusts the brightness of the glass effect behind the desktop menu.</description>
     </key>
@@ -791,7 +791,7 @@
       <description>Adjusts the contrast of the glass effect behind the desktop menu.</description>
     </key>
     <key name="desktop-menu-saturation" type="d">
-      <default>1.0</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the glass effect behind the desktop menu.</description>
     </key>
@@ -963,11 +963,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="top-bar-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="top-bar-blur-radius" type="i">
-      <default>5</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="top-bar-corner-radius" type="d">
@@ -976,7 +976,7 @@
       <description>Anything from half the bar's height up makes round ends.</description>
     </key>
     <key name="top-bar-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="top-bar-contrast" type="d">
@@ -984,7 +984,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="top-bar-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="top-bar-margin-top" type="i">
@@ -1139,11 +1139,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="desktop-widget-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="desktop-widget-blur-radius" type="i">
-      <default>8</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="desktop-widget-corner-radius" type="d">
@@ -1151,7 +1151,7 @@
       <summary>Corner radius</summary>
     </key>
     <key name="desktop-widget-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="desktop-widget-contrast" type="d">
@@ -1159,7 +1159,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="desktop-widget-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="desktop-widget-enable-adaptive-text-color" type="b">
@@ -1368,11 +1368,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="launcher-tint-strength" type="d">
-      <default>0.5</default>
+      <default>0.24</default>
       <summary>Tint strength</summary>
     </key>
     <key name="launcher-blur-radius" type="i">
-      <default>12</default>
+      <default>2</default>
       <summary>Blur radius</summary>
     </key>
     <key name="launcher-corner-radius" type="d">
@@ -1398,7 +1398,7 @@
       <description>Size of the application icons on the pinned items page, in logical pixels. The page fits as many columns as its width allows and spreads the tiles over the row.</description>
     </key>
     <key name="launcher-brightness" type="d">
-      <default>1.0</default>
+      <default>1.15</default>
       <summary>Brightness</summary>
     </key>
     <key name="launcher-contrast" type="d">
@@ -1406,7 +1406,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="launcher-saturation" type="d">
-      <default>1.5</default>
+      <default>1.3</default>
       <summary>Saturation</summary>
     </key>
     <key name="launcher-enable-adaptive-text-color" type="b">
